@@ -34,9 +34,9 @@ class VintageDataLoader:
             FRED API key. If not provided, uses FRED_API_KEY from config.py
         """
         self.api_key = api_key or FRED_API_KEY
-        if self.api_key == 'YOUR_FRED_API_KEY_HERE':
+        if not self.api_key:
             raise ValueError(
-                "Please set your FRED API key in config.py or pass it to VintageDataLoader"
+                "Set the FRED_API_KEY environment variable or pass api_key to VintageDataLoader"
             )
         
         self.fred = Fred(api_key=self.api_key)

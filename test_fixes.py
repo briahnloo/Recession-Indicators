@@ -130,9 +130,9 @@ def test_model_training():
             print(f"\n  Training samples: {n_samples}")
             
             if n_samples > 500:
-                print(f"  ✓ Sample size significantly increased (expected >500, got {n_samples})")
+                print(f"  Sample size significantly increased (expected >500, got {n_samples})")
             else:
-                print(f"  ⚠ Sample size: {n_samples} (expected >500)")
+                print(f"  Sample size: {n_samples} (expected >500)")
         
         if hasattr(model, 'logistic_features'):
             n_features = len(model.logistic_features)
@@ -140,7 +140,7 @@ def test_model_training():
             print(f"  Feature list: {model.logistic_features}")
         
         if hasattr(model, 'training_feature_means'):
-            print(f"  ✓ Training feature means stored for imputation")
+            print(f"  Training feature means stored for imputation")
         
         if hasattr(model, 'feature_tiers'):
             print(f"  Feature tiers:")
@@ -195,19 +195,19 @@ def test_predictions(model):
             # Validation
             if is_recession:
                 if composite > 30:
-                    print(f"  ✓ Reasonable risk score for recession period")
+                    print(f"  Reasonable risk score for recession period")
                 else:
-                    print(f"  ⚠ Risk score seems low for recession period")
+                    print(f"  Risk score seems low for recession period")
                 
                 if model_a > 0:
-                    print(f"  ✓ Model A returned non-zero value")
+                    print(f"  Model A returned non-zero value")
                 else:
-                    print(f"  ⚠ Model A returned 0%")
+                    print(f"  Model A returned 0%")
             else:
                 if composite < 30:
-                    print(f"  ✓ Low risk score for non-recession period")
+                    print(f"  Low risk score for non-recession period")
                 else:
-                    print(f"  ⚠ Risk score seems high for non-recession period")
+                    print(f"  Risk score seems high for non-recession period")
             
             results.append({
                 'date': date,
@@ -246,11 +246,11 @@ def validate_improvements():
     if has_dgs and has_slope:
         slope = features['yield_curve_slope'].dropna()
         if len(slope) > 0:
-            print("  ✓ Yield curve slope calculated from DGS components")
+            print("  Yield curve slope calculated from DGS components")
         else:
-            print("  ✗ Yield curve slope is all NaN despite DGS components")
+            print("  Yield curve slope is all NaN despite DGS components")
     else:
-        print("  ⚠ Cannot validate: DGS components or slope not available")
+        print("  Cannot validate: DGS components or slope not available")
     
     # Test 2: Model A should return non-zero for recession periods
     print("\n2. Validating Model A predictions...")
@@ -267,9 +267,9 @@ def validate_improvements():
         model_a_risk = prediction['model_a_risk']
         
         if model_a_risk > 0:
-            print(f"  ✓ Model A returned {model_a_risk:.1f}% for recession period")
+            print(f"  Model A returned {model_a_risk:.1f}% for recession period")
         else:
-            print(f"  ✗ Model A returned 0% for recession period")
+            print(f"  Model A returned 0% for recession period")
     except Exception as e:
         print(f"  ERROR: {str(e)}")
     
@@ -280,9 +280,9 @@ def validate_improvements():
         model_b_risk = prediction['model_b_risk']
         
         if model_b_risk > 1.0:
-            print(f"  ✓ Model B returned {model_b_risk:.1f}% (reasonable)")
+            print(f"  Model B returned {model_b_risk:.1f}% (reasonable)")
         else:
-            print(f"  ⚠ Model B returned {model_b_risk:.1f}% (very low)")
+            print(f"  Model B returned {model_b_risk:.1f}% (very low)")
     except Exception as e:
         print(f"  ERROR: {str(e)}")
     
@@ -299,9 +299,9 @@ def validate_improvements():
             composite = prediction['composite_risk_score']
             
             if min_expected <= composite <= max_expected:
-                print(f"  ✓ {date}: {composite:.1f}% (expected {min_expected}-{max_expected}%)")
+                print(f"  {date}: {composite:.1f}% (expected {min_expected}-{max_expected}%)")
             else:
-                print(f"  ⚠ {date}: {composite:.1f}% (expected {min_expected}-{max_expected}%)")
+                print(f"  {date}: {composite:.1f}% (expected {min_expected}-{max_expected}%)")
         except Exception as e:
             print(f"  ERROR for {date}: {str(e)}")
 

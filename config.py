@@ -5,8 +5,9 @@ Store your FRED API key here or set it as an environment variable.
 
 import os
 
-# FRED API Key - Set this as an environment variable FRED_API_KEY or replace with your key
-FRED_API_KEY = os.getenv('FRED_API_KEY', 'REMOVED_FRED_KEY')
+# FRED API key, read from the environment. Get one free at
+# https://fred.stlouisfed.org/docs/api/api_key.html
+FRED_API_KEY = os.getenv('FRED_API_KEY')
 
 # Core Economic Indicators for recession forecasting
 # These are the series IDs used in FRED/ALFRED

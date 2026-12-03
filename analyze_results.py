@@ -30,9 +30,9 @@ def analyze_data_availability():
                 non_null = raw_data[col].notna().sum()
                 if non_null > 0:
                     last_date = raw_data[col].dropna().index[-1] if non_null > 0 else None
-                    print(f"  ✓ {col}: {non_null} observations, last: {last_date}")
+                    print(f"  {col}: {non_null} observations, last: {last_date}")
                 else:
-                    print(f"  ✗ {col}: No data")
+                    print(f"  {col}: No data")
             
             # Try engineering features
             engineer = FeatureEngineer(loader)
@@ -48,11 +48,11 @@ def analyze_data_availability():
                 if feat in features.columns:
                     non_null = features[feat].notna().sum()
                     if non_null > 0:
-                        print(f"  ✓ {feat}: {non_null} observations")
+                        print(f"  {feat}: {non_null} observations")
                     else:
-                        print(f"  ✗ {feat}: No data")
+                        print(f"  {feat}: No data")
                 else:
-                    print(f"  ✗ {feat}: Not created")
+                    print(f"  {feat}: Not created")
         
         except Exception as e:
             print(f"  Error: {str(e)}")

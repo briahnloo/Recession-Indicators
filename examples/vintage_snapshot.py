@@ -5,6 +5,11 @@ This script demonstrates how to use the VintageDataLoader to fetch
 historical economic data as it was known on specific dates.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from data_loader import VintageDataLoader
 import pandas as pd
 
